@@ -43,6 +43,7 @@ Patients on levothyroxine get their TSH checked again weeks or months later to s
 - **FastAPI + Docker:** `POST /predict` returns the calibrated risk, the guideline flag, and the top SHAP feature contributions, so a clinician can see why.
 - **Input validation:** out-of-range or unknown fields are rejected before they reach the model.
 - **Fast:** about **700 requests a second** at a **~12 ms** median latency on a single worker.
+- **Clinician view:** a lightweight web page (Python standard library) that shows the guideline next step and the model's risk for one patient. The screenshots use its built-in example patients.
 - **61 tests** across the data pipeline and the API.
 
 The code and data stay private: MIMIC is shared under a PhysioNet data use agreement, so this page shows only aggregate results.

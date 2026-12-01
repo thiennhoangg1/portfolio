@@ -7,6 +7,5 @@ end: Feb 2025
 order: 6
 tags: [Python, Web scraping, Dash, PostgreSQL, NLP]
 ---
-- Built web scrapers to collect medication data and prescription drug reviews from sources like WebMD.
-- Designed healthcare analytics dashboards with PostgreSQL, Python, and Dash, analyzing 10K+ patient records for AstraZeneca and J&J.
-- Applied NLP and sentiment analysis (NLTK, scikit-learn) to WebMD reviews of prescription drugs.
+- Built scrapers and an NLP pipeline (NLTK, scikit-learn) over 10K+ patient records and 20K+ WebMD reviews to score drug effectiveness and side effects.
+- Built 6 dashboards (Python, PostgreSQL, Dash) and marketing-mix models for AstraZeneca, J&J, and Pfizer.
