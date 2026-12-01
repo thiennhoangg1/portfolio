@@ -117,7 +117,7 @@ const commands: Record<string, { desc?: string; run: (c: Ctx) => Out }> = {
   },
   drive: { desc: 'explore the portfolio in 3D', run: () => { close(); setTimeout(startDrive, 250); return 'vroom. (esc to park)'; } },
   park: { run: () => { stopDrive(); return 'parked.'; } },
-  hobbies: { desc: 'ranks & hobbies', run: () => [`chess: 2287 rapid, peak 2291 (${link('https://www.chess.com/member/thien3tft', 'chess.com/member/thien3tft')})`, `valorant: immortal 3 (peak) (${link('https://tracker.gg/valorant/profile/riot/thien%23tft/overview', 'tracker.gg: thien#tft')})`, 'tft, overwatch, paladins: grandmaster', 'off the clock: rock climbing, weightlifting, reading'] },
+  hobbies: { desc: 'ranks & hobbies', run: () => [`chess: 2287 rapid, peak 2291 (${link('https://www.chess.com/member/thien3tft', 'chess.com/member/thien3tft')})`, `valorant: immortal 3 (peak) (${link('https://tracker.gg/valorant/profile/riot/thien%23tft/overview', 'tracker.gg: thien#tft')})`, 'counter-strike 2: global elite', 'tft, overwatch, paladins: grandmaster', 'off the clock: rock climbing, weightlifting, reading'] },
   order: { desc: 'order off my menu', run: () => go('/order') },
   recruiter: { desc: 'calm one-page view', run: () => { setRecruiter(!document.documentElement.classList.contains('recruiter')); return 'switching modes…'; } },
   poem: { run: () => `<i>${esc(data().whispers[Math.floor(Math.random() * data().whispers.length)])}</i>` },
@@ -156,7 +156,7 @@ const commands: Record<string, { desc?: string; run: (c: Ctx) => Out }> = {
   'reset-secrets': { run: () => { resetSecrets(); return 'secrets reset. happy hunting.'; } },
 };
 
-const aliases: Record<string, string> = { '?': 'help', ranks: 'hobbies', chess: 'hobbies', valorant: 'hobbies', rank: 'hobbies', vroom: 'drive', car: 'drive', play3d: 'drive', game: 'drive', man: 'help', projects: 'ls', email: 'contact', cls: 'clear', q: 'exit', ':q': 'exit', ':q!': 'exit', about: 'whoami' };
+const aliases: Record<string, string> = { '?': 'help', ranks: 'hobbies', chess: 'hobbies', valorant: 'hobbies', cs2: 'hobbies', rank: 'hobbies', vroom: 'drive', car: 'drive', play3d: 'drive', game: 'drive', man: 'help', projects: 'ls', email: 'contact', cls: 'clear', q: 'exit', ':q': 'exit', ':q!': 'exit', about: 'whoami' };
 
 let el: HTMLElement | null = null;
 let input: HTMLInputElement | null = null;

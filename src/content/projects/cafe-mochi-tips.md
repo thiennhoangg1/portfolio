@@ -6,13 +6,16 @@ role: Solo developer
 stack: [Next.js, React, TypeScript, PostgreSQL, Drizzle, Better Auth, Capacitor]
 kind: side
 order: 5
+cover: ../../assets/projects/pos/tip-closeout.png
+coverAlt: "Nightly closeout screen: lunch and dinner tips entered, servers picked, and each server's share calculated"
+coverCaption: "The same closeout math in the POS Tips screen. Demo staff and demo numbers."
 ---
 
 Closing out tips by hand at the end of a long night is slow and easy to get wrong, so I built the tool we use at Cafe Mochi.
 
 ## What it does
 
-- **Nightly closeout:** enter the night's tips and who worked. Cooks get 12%, and servers split the rest evenly per shift.
+- **Nightly closeout:** enter the night's tips and who worked. Cooks get 12%, and servers split the other 88% evenly per shift.
 - **History:** every saved closeout, so nobody has to dig through paper.
 - **Payroll:** tips rolled up per person for each pay period.
 - **Accounts:** staff sign in, so the numbers stay private to the restaurant.

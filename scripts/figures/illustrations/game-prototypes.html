@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Unity game prototypes card ILLUSTRATION: one tile per weekly build listed on the project page. -->
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: Fredoka; src: url(../../../node_modules/@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2) format('woff2'); font-weight: 300 700; }
+  @font-face { font-family: Mono; src: url(../../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 100 800; }
+  html, body { margin: 0; }
+  .t { font-family: Fredoka; font-weight: 600; fill: #1d1a24; }
+  .m { font-family: Mono; fill: #1d1a24; letter-spacing: .06em; }
+  .s { stroke: #1d1a24; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+</style></head>
+<body>
+<svg id="art" width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1d1a24" opacity="0.08"/></pattern></defs>
+  <rect width="800" height="600" fill="#fdf9f0"/><rect width="800" height="600" fill="url(#dots)"/>
+  <text x="40" y="60" class="t" font-size="34">One mechanic a week</text>
+  <text x="40" y="88" class="m" font-size="13" style="fill:#57525e">ILLUSTRATION · UNITY PROTOTYPES</text>
+
+  <!-- 4 x 2 tiles, 170 x 200 -->
+  <g transform="translate(40,120)">
+    <!-- movement -->
+    <g><rect x="5" y="5" width="168" height="208" rx="16" fill="#1d1a24"/><rect width="168" height="208" rx="16" fill="#ff9ec4" class="s"/>
+      <circle cx="84" cy="96" r="22" fill="#fdf9f0" class="s"/><path d="M84 46 v20 M84 126 v20 M34 96 h20 M114 96 h20" class="s" fill="none"/>
+      <path d="M78 46 l6 -8 l6 8 M78 146 l6 8 l6 -8 M34 90 l-8 6 l8 6 M134 90 l8 6 l-8 6" class="s" fill="none"/>
+      <text x="16" y="190" class="m" font-size="12">MOVEMENT</text></g>
+    <!-- physics maze -->
+    <g transform="translate(188,0)"><rect x="5" y="5" width="168" height="208" rx="16" fill="#1d1a24"/><rect width="168" height="208" rx="16" fill="#8ee6b8" class="s"/>
+      <path d="M30 40 h108 v110 h-108 z M30 76 h70 M68 76 v40 M138 116 h-40 M100 116 v34" class="s" fill="none"/>
+      <circle cx="48" cy="58" r="9" fill="#ffd84d" class="s"/>
+      <text x="16" y="190" class="m" font-size="12">PHYSICS MAZE</text></g>
+    <!-- platformer -->
+    <g transform="translate(376,0)"><rect x="5" y="5" width="168" height="208" rx="16" fill="#1d1a24"/><rect width="168" height="208" rx="16" fill="#8cc8ff" class="s"/>
+      <rect x="22" y="128" width="50" height="16" rx="4" fill="#fdf9f0" class="s"/><rect x="96" y="92" width="50" height="16" rx="4" fill="#fdf9f0" class="s"/>
+      <rect x="38" y="100" width="20" height="26" rx="5" fill="#ff6b4a" class="s"/>
+      <path d="M58 100 q30 -40 52 -12" class="s" fill="none" stroke-dasharray="5 6"/>
+      <path d="M110 150 l8 -14 l8 14 z" fill="#ffd84d" class="s"/>
+      <text x="16" y="190" class="m" font-size="12">PLATFORMER</text></g>
+    <!-- space shooter -->
+    <g transform="translate(564,0)"><rect x="5" y="5" width="168" height="208" rx="16" fill="#1d1a24"/><rect width="168" height="208" rx="16" fill="#1d1a24" class="s"/>
+      <circle cx="40" cy="40" r="2" fill="#fdf9f0"/><circle cx="130" cy="60" r="2" fill="#fdf9f0"/><circle cx="100" cy="30" r="1.5" fill="#fdf9f0"/>
+      <path d="M84 150 l18 18 h-36 z" fill="#ffd84d" stroke="#fdf9f0" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M84 132 v-30 M84 92 v-16" stroke="#ff6b4a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M60 46 h24 l-6 10 h-12 z M104 62 h24 l-6 10 h-12 z" fill="#c7b3ff" stroke="#fdf9f0" stroke-width="2" stroke-linejoin="round"/>
+      <text x="16" y="190" class="m" font-size="12" style="fill:#fdf9f0">SPACE SHOOTER</text></g>
+    <!-- audio & menus -->
+    <g transform="translate(0,234)"><rect x="5" y="5" width="168" height="208" rx="16" fill="#1d1a24"/><rect width="168" height="208" rx="16" fill="#ffd84d" class="s"/>
+      <rect x="34" y="40" width="100" height="26" rx="8" fill="#fdf9f0" class="s"/><rect x="34" y="76" width="100" height="26" rx="8" fill="#fdf9f0" class="s"/>
+      <path d="M44 128 h14 l16 -12 v36 l-16 -12 h-14 z" fill="#fdf9f0" class="s"/><path d="M86 124 q10 10 0 20 M96 116 q18 18 0 36" class="s" fill="none"/>
+      <text x="16" y="190" class="m" font-size="12">AUDIO &amp; MENUS</text></g>
+    <!-- cameras -->
+    <g transform="translate(188,234)"><rect x="5" y="5" width="168" height="208" rx="16" fill="#1d1a24"/><rect width="168" height="208" rx="16" fill="#c7b3ff" class="s"/>
+      <rect x="34" y="62" width="74" height="54" rx="10" fill="#fdf9f0" class="s"/><path d="M108 78 l26 -14 v50 l-26 -14 z" fill="#fdf9f0" class="s"/>
+      <path d="M30 136 l26 0 M30 136 l0 -6 M138 136 l-26 0 M138 136 l0 -6" class="s" fill="none"/>
+      <text x="16" y="190" class="m" font-size="12">CAMERAS</text></g>
+    <!-- adventure (tilemap) -->
+    <g transform="translate(376,234)"><rect x="5" y="5" width="168" height="208" rx="16" fill="#1d1a24"/><rect width="168" height="208" rx="16" fill="#8ee6b8" class="s"/>
+      <g class="s" fill="#fdf9f0"><rect x="30" y="34" width="36" height="36"/><rect x="66" y="34" width="36" height="36" fill="#8cc8ff"/><rect x="102" y="34" width="36" height="36"/>
+      <rect x="30" y="70" width="36" height="36"/><rect x="66" y="70" width="36" height="36"/><rect x="102" y="70" width="36" height="36" fill="#e8c48f"/>
+      <rect x="30" y="106" width="36" height="36" fill="#e8c48f"/><rect x="66" y="106" width="36" height="36"/><rect x="102" y="106" width="36" height="36"/></g>
+      <path d="M84 78 l8 10 h-16 z M84 88 v12" class="s" fill="#ff6b4a"/>
+      <text x="16" y="190" class="m" font-size="12">ADVENTURE</text></g>
+    <!-- platformer 2 / more -->
+    <g transform="translate(564,234)"><rect x="5" y="5" width="168" height="208" rx="16" fill="#1d1a24"/><rect width="168" height="208" rx="16" fill="#ff6b4a" class="s"/>
+      <text x="84" y="118" class="t" font-size="46" text-anchor="middle">C#</text>
+      <text x="16" y="190" class="m" font-size="12">UNITY · C#</text></g>
+  </g>
+</svg>
+</body></html>

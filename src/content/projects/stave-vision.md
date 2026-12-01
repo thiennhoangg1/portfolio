@@ -6,6 +6,9 @@ role: ML developer
 stack: [YOLOv8, PyTorch, OpenCV]
 kind: work
 order: 9
+cover: ../../assets/projects/stave/pipeline-illustration.png
+coverCaption: "Pipeline illustration (not real output)"
+coverAlt: "Illustration of the pipeline: a drawn pile of staves, the YOLOv8 detector, bounding boxes around each stave, and the resulting count"
 ---
 
 With WashU's Engineering Test Kitchen, I built a YOLOv8 pipeline that detects and counts wooden staves from inventory photos.

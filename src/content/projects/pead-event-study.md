@@ -9,6 +9,7 @@ order: 1
 featured: true
 impact: "64,238 earnings events tested; the drift doesn't survive honest t-stats or trading costs"
 cover: ../../assets/projects/pead/car-by-decile.png
+cardImage: ../../assets/projects/pead/card-cover.png
 coverAlt: "Bar chart of 20-day abnormal returns by surprise decile for two signals, with Newey-West error bars"
 gallery:
   - src: ../../assets/projects/pead/long-short-costs.png

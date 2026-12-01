@@ -131,6 +131,13 @@ export function createHud(host: HTMLElement, data: DriveData, h: HudHandlers) {
         </div>
       </div>
       <div class="dh-race mono" hidden><span class="dh-race-t">0:00.00</span><span class="dh-race-cp"></span><span class="dh-race-best dim"></span></div>
+      <div class="dh-ready" role="status" hidden>
+        <p class="dh-ready-eyebrow mono"><span class="accent">✦</span> Engine ready</p>
+        <p class="dh-ready-main">Press <kbd>W</kbd> / <kbd>↑</kbd> to drive</p>
+        <p class="dh-ready-sub mono">esc to park · M for the map</p>
+        <p class="dh-ready-note mono" hidden>Heads up: this view has a lot of camera motion. Esc parks anytime.</p>
+        <button type="button" class="dh-ready-x" aria-label="Dismiss">×</button>
+      </div>
       <div class="dh-announce" aria-live="polite"><span class="dh-a-place mono"></span><span class="dh-a-name"></span></div>
       <aside class="dh-card" aria-live="polite"><button type="button" class="dh-card-x" aria-label="Close card">×</button><div class="dh-card-body"></div></aside>
       <div class="dh-bottom">
@@ -169,6 +176,37 @@ export function createHud(host: HTMLElement, data: DriveData, h: HudHandlers) {
   const help = $('.dh-help');
   const mini = $<HTMLCanvasElement>('.dh-minimap');
   setTimeout(() => help.classList.add('fade'), 9000);
+
+  // "Engine ready" toast: fades out after a couple of seconds, on the first key press, or when dismissed.
+  const readyEl = $('.dh-ready');
+  let readyT = 0;
+  let readyOn = false;
+  const hideReady = () => {
+    if (!readyOn) return;
+    readyOn = false;
+    clearTimeout(readyT);
+    readyEl.classList.remove('show');
+    window.removeEventListener('keydown', hideReady, true);
+    readyT = window.setTimeout(() => { readyEl.hidden = true; }, 400);
+  };
+  function ready(reduced: boolean) {
+    readyOn = true;
+    readyEl.hidden = false;
+    readyEl.querySelector<HTMLElement>('.dh-ready-note')!.hidden = !reduced;
+    if (matchMedia('(pointer: coarse)').matches) {
+      readyEl.querySelector('.dh-ready-main')!.textContent = 'Use the stick to drive';
+      readyEl.querySelector('.dh-ready-sub')!.textContent = 'tap Park to exit · passport for the map';
+      readyEl.querySelector('.dh-ready-note')!.textContent = 'Heads up: this view has a lot of camera motion. Tap Park anytime.';
+    }
+    window.addEventListener('keydown', hideReady, true);
+    // Start the clock once the toast is actually on screen (the first frames can be slow).
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!readyOn) return;
+      readyEl.classList.add('show');
+      readyT = window.setTimeout(hideReady, reduced ? 4500 : 2200);
+    }));
+  }
+  readyEl.querySelector('.dh-ready-x')!.addEventListener('click', hideReady);
 
   let current: string | null = null;
   let dismissed: string | null = null;
@@ -332,10 +370,12 @@ export function createHud(host: HTMLElement, data: DriveData, h: HudHandlers) {
   }
 
   return {
-    showCard, hideCard, leave, announce, setStamps, setSpeed, toggleMap, mapOpen, gameOpen, closeGame, setRace, drawBase, drawMini,
+    showCard, hideCard, leave, announce, ready, setStamps, setSpeed, toggleMap, mapOpen, gameOpen, closeGame, setRace, drawBase, drawMini,
     get current() { return current; },
     dispose() {
       clearTimeout(announceT);
+      clearTimeout(readyT);
+      window.removeEventListener('keydown', hideReady, true);
       host.removeEventListener('click', onClick);
     },
   };

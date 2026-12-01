@@ -8,7 +8,8 @@ interface Props {
   index?: number;
 }
 const { project, index = 0 } = Astro.props;
-const { title, tagline, year, stack, cover, coverAlt, kind, impact, demo, play } = project.data;
+const { title, tagline, year, stack, cover: pageCover, cardImage, coverAlt, kind, impact, demo, play } = project.data;
+const cover = cardImage ?? pageCover;
 const art = genArt(project.id);
 ---
 

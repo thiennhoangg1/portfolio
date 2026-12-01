@@ -7,7 +7,7 @@ import { genArt } from '../../lib/genart';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const previews = await Promise.all(
-  projects.map(async (p) => (p.data.cover ? (await getImage({ src: p.data.cover, width: 520, format: 'webp' })).src : genArt(p.id, 800, 600).url)),
+  projects.map(async (p) => { const c = p.data.cardImage ?? p.data.cover; return c ? (await getImage({ src: c, width: 520, format: 'webp' })).src : genArt(p.id, 800, 600).url; }),
 );
 const kinds = [
   { key: 'all', label: 'All' },

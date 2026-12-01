@@ -491,7 +491,7 @@ export async function mount(host: HTMLElement, opts: { onExit(): void; onNavigat
     renderer.render(scene, camera);
   }
   raf = requestAnimationFrame(tick);
-  hud.announce('Gateway Arch', 'start here · st. louis');
+  hud.ready(matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   return {
     stop() {

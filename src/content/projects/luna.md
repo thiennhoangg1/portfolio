@@ -9,7 +9,9 @@ featured: true
 impact: "150 TestFlight beta users; triage validated with clinicians"
 order: 7
 link: https://www.tri-snap.com/
-cover: ./images/luna.png
+cover: ../../assets/projects/luna/luna-app-demo.png
+coverCaption: "Luna app demo"
+coverAlt: "Luna app demo: a symptom chat with the Luna Assistant, next to the flow Voice-to-Text Transcription, AI-Powered Medical Assistance, Personalized Recommendations"
 ---
 
 As one of Tri-Snap's two founders, I owned all of the engineering for Luna, an iOS app that helps patients figure out where to go for care. We raised $100K from Antler.

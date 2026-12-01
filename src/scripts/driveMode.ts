@@ -1,7 +1,6 @@
 // Turns drive mode on and off. The 3D world (three.js) is only downloaded
 // the first time someone starts driving.
 import { navigate } from 'astro:transitions/client';
-import { reducedMotion } from './core';
 import { startScroll, stopScroll } from './smooth';
 import { unlock } from './secrets';
 import { blip } from './sound';
@@ -15,7 +14,6 @@ export const driving = () => document.documentElement.classList.contains('drivin
 export async function startDrive() {
   const el = host();
   if (!el || driving()) return;
-  if (reducedMotion() && !confirm('Drive mode has a lot of motion. Continue?')) return;
   const id = ++session;
   document.documentElement.classList.add('driving');
   stopScroll();

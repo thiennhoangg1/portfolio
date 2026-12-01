@@ -78,6 +78,7 @@ export const whispers = [
 export const ranks: { game: string; rank: string; detail: string; proof?: string; url?: string }[] = [
   { game: 'Chess', rank: '2287', detail: 'Rapid · Chess.com (peak 2291)', proof: 'chess', url: 'https://www.chess.com/member/thien3tft' },
   { game: 'Valorant', rank: 'Immortal 3', detail: 'Peak rank', proof: 'valorant', url: 'https://tracker.gg/valorant/profile/riot/thien%23tft/overview' },
+  { game: 'Counter-Strike 2', rank: 'Global Elite', detail: '' },
   { game: 'Teamfight Tactics', rank: 'Grandmaster', detail: '' },
   { game: 'Overwatch', rank: 'Grandmaster', detail: '' },
   { game: 'Paladins', rank: 'Grandmaster', detail: '' },

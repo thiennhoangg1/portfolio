@@ -9,7 +9,11 @@ featured: true
 impact: "Career matching across 250+ careers, +15% match engagement"
 order: 8
 link: https://portalcareerdiscovery.com
-cover: ./images/portal.png
+cover: ../../assets/projects/portal/skill-path.png
+coverAlt: "Skill Development learning path: a completed node marked Done, a Streak +1 badge, and a Career Readiness gauge"
+gallery:
+  - src: ../../assets/projects/portal/skill-path-more.png
+    caption: "Skill Development learning path"
 ---
 
 Full-stack work on a platform that helps students discover careers. I shipped 12 features across React, TypeScript, Node.js, PostgreSQL, and AWS.

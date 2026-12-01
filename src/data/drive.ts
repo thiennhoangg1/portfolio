@@ -137,7 +137,7 @@ export const landmarks: Landmark[] = [
     x: 132, z: 30, pad: { x: 118, z: 16 },
     title: 'Side projects',
     blurb: 'Small tools that remove one annoying task from someone\'s day.',
-    projects: ['gmail-cleaner'],
+    projects: ['cafe-mochi-tips', 'mo-payroll'],
     catchKind: 'side',
   },
 ];

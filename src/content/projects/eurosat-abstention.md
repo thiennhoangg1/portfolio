@@ -10,6 +10,7 @@ featured: true
 impact: "Abstaining cuts clean error 86%, but heavy noise makes the model abstain less, not more"
 paper: /papers/eurosat-abstention.pdf
 cover: ../../assets/projects/eurosat/shift-abstention.png
+cardImage: ../../assets/projects/eurosat/card-cover.png
 coverAlt: "Line charts: as Gaussian noise grows, accuracy and abstention both fall; under cloud, abstention rises"
 gallery:
   - src: ../../assets/projects/eurosat/risk-coverage.png

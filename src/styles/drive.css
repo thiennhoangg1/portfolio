@@ -88,6 +88,38 @@ html.driving #sleep { display: none; }
 }
 .dh-help.fade { opacity: 0; }
 
+/* ---------- "Engine ready" toast ---------- */
+.dh-ready {
+  position: absolute; top: 50%; left: 50%; z-index: 5;
+  transform: translate(-50%, calc(-50% + 10px)) scale(0.97);
+  min-width: min(340px, calc(100vw - 2 * var(--pad))); max-width: calc(100vw - 2 * var(--pad));
+  padding: 1.1rem 2.6rem 1.2rem; text-align: center;
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--fg); border-radius: var(--radius); box-shadow: var(--shadow);
+  color: var(--fg); opacity: 0; pointer-events: none;
+  transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+}
+.dh-ready.show { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
+.dh-ready p { margin: 0; }
+.dh-ready-eyebrow { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-2); }
+.dh-ready-main { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; margin-top: 0.35rem !important; }
+.dh-ready-main kbd {
+  display: inline-block; min-width: 1.6em; padding: 0.05em 0.4em; margin: 0 0.05em;
+  font-family: var(--font-mono); font-size: 0.8em; line-height: 1.3; text-align: center;
+  border: 1.5px solid var(--fg); border-radius: 8px; box-shadow: 2px 2px 0 var(--fg); background: var(--accent); color: var(--accent-ink);
+}
+.dh-ready-sub { font-size: 0.74rem; color: var(--fg-2); margin-top: 0.55rem !important; }
+.dh-ready-note { font-size: 0.72rem; color: var(--fg-2); margin-top: 0.4rem !important; max-width: 34ch; margin-inline: auto !important; }
+.dh-ready-x {
+  position: absolute; top: 0.45rem; right: 0.55rem; width: 1.9rem; height: 1.9rem; border-radius: 999px;
+  font-size: 1.1rem; line-height: 1; color: var(--fg-2);
+}
+.dh-ready-x:hover { background: var(--bg-2); color: var(--fg); }
+@media (prefers-reduced-motion: reduce) {
+  .dh-ready, .dh-ready.show { transform: translate(-50%, -50%); transition: opacity 0.2s linear; }
+}
+
 /* ---------- Card ---------- */
 .dh-card {
   position: absolute; top: 5rem; right: var(--pad); bottom: 1.25rem;

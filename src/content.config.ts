@@ -19,6 +19,10 @@ const projects = defineCollection({
       /** Screenshot shown on the card and at the top of the project page. */
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      /** Optional card-only image (home and projects grid); falls back to cover. */
+      cardImage: image().optional(),
+      /** Caption shown under the cover on the project page. */
+      coverCaption: z.string().optional(),
       /** Demo video: a YouTube, Loom, or Vimeo link, or a file in /public like "/videos/pos.mp4". */
       demo: z.string().optional(),
       /** Extra screenshots shown below the write-up. Add a caption with { src, caption }. */

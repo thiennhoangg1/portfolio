@@ -2,7 +2,7 @@
 title: Animal Kingdom
 tagline: A physics merge game. Drop animals, merge matching pairs into bigger ones, and switch to an underwater world.
 year: "2026"
-role: Game developer, team of 4
+role: Game developer
 stack: [Unity, C#]
 kind: game
 order: 6
@@ -10,6 +10,9 @@ featured: true
 impact: "Playable in your browser"
 cover: ../../assets/projects/games/animal-kingdom.png
 coverAlt: "Animal Kingdom gameplay: animals stacked in the pit, with a frog waiting to drop"
+gallery:
+  - src: ../../assets/projects/games/animal-kingdom-2.png
+    caption: "Earlier in the same round, before the matching animals merge."
 play: /games/animal-kingdom/index.html
 credits: Built with Andria Luo, Julia Cheon, and Sol for a video game programming course.
 ---
