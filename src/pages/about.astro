@@ -47,7 +47,7 @@ const proofs = Object.fromEntries(
       {collage.map((p, i) => (
         <figure class={`c c${i}`}>
           <div data-unmask style={`--d:${i * 0.1}s`}>
-            <Image src={p.src} alt="" widths={[300, 600]} sizes="(max-width: 900px) 45vw, 20vw" />
+            <Image src={p.src} alt="" widths={[300, 600]} sizes="(max-width: 900px) 45vw, 20vw" loading={i < 2 ? 'eager' : 'lazy'} />
           </div>
         </figure>
       ))}

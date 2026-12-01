@@ -28,18 +28,18 @@ const metaDesc = [d.tagline, d.impact].filter(Boolean).join(' ');
 <Base title={d.title} description={metaDesc} image={og}>
   <article>
     <header class="wrap phead">
-      <a href="/projects" class="back mono link-line" data-reveal>← All projects</a>
+      <a href="/projects" class="back mono link-line" data-reveal="slide">← All projects</a>
       <h1 class="display ptitle" data-split="load">{d.title}</h1>
-      <p class="lede" data-reveal style="--d:.3s">{d.tagline}</p>
-      {d.impact && <p class="impact mono" data-reveal style="--d:.35s"><span aria-hidden="true">↳</span> {d.impact}</p>}
-      <dl class="meta mono" data-reveal style="--d:.4s">
+      <p class="lede" data-reveal="slide" style="--d:.3s">{d.tagline}</p>
+      {d.impact && <p class="impact mono" data-reveal="slide" style="--d:.35s"><span aria-hidden="true">↳</span> {d.impact}</p>}
+      <dl class="meta mono" data-reveal="slide" style="--d:.4s">
         <div><dt>Year</dt><dd>{d.year}</dd></div>
         <div><dt>Role</dt><dd>{d.role}</dd></div>
         <div><dt>Type</dt><dd>{d.kind}</dd></div>
         <div><dt>Stack</dt><dd>{d.stack.join(', ')}</dd></div>
       </dl>
       {hasLinks && (
-        <div class="plinks" data-reveal style="--d:.5s">
+        <div class="plinks" data-reveal="slide" style="--d:.5s">
           {demo && <a class="btn solid" href="#demo" data-magnetic>Watch demo ▶</a>}
           {d.play && <a class:list={['btn', { solid: !demo }]} href={d.play} target="_blank" rel="noopener" data-magnetic>Play in browser ▶</a>}
           {d.link && <a class:list={['btn', { solid: !demo && !d.play }]} href={d.link} target="_blank" rel="noopener" data-magnetic>Visit site ↗</a>}
@@ -52,7 +52,7 @@ const metaDesc = [d.tagline, d.impact].filter(Boolean).join(' ');
     <div class="wrap">
       {d.cover ? (
         <figure class="shot hero-shot" transition:name={`cover-${project.id}`}>
-          <Image src={d.cover} alt={d.coverAlt ?? `${d.title} screenshot`} widths={[800, 1400, 2000]} sizes="(max-width: 1400px) 100vw, 1400px" />
+          <Image src={d.cover} alt={d.coverAlt ?? `${d.title} screenshot`} widths={[800, 1400, 2000]} sizes="(max-width: 1400px) 100vw, 1400px" loading="eager" fetchpriority="high" />
           {d.coverCaption && <figcaption class="mono muted">{d.coverCaption}</figcaption>}
         </figure>
       ) : !demo && (

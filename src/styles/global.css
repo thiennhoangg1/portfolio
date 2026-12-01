@@ -202,6 +202,8 @@ h1, h2, h3 { font-weight: inherit; }
 
 /* ---------- Reveal states (JS adds .is-in). Content stays visible without JS. ---------- */
 html.js [data-reveal] { opacity: 0; transform: translateY(16px); }
+/* Above-the-fold text: slide only, never invisible, so it can be the LCP paint right away. */
+html.js [data-reveal="slide"] { opacity: 1; }
 html.js [data-reveal].is-in { opacity: 1; transform: none; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: var(--d, 0s); }
 html.js [data-unmask] { clip-path: inset(100% 0 0 0); }
 html.js [data-unmask].is-in { clip-path: inset(0 0 0 0); transition: clip-path 1.4s var(--ease); transition-delay: var(--d, 0s); }
