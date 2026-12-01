@@ -11,6 +11,10 @@ impact: "Beats the guideline rule on 25,282 external events: AUROC 0.742 vs 0.67
 cover: ../../assets/projects/thyroid/roc.png
 coverAlt: "ROC curves for the calibrated model and the guideline rule on held-out MIMIC-III and external MIMIC-IV data"
 gallery:
+  - src: ../../assets/projects/thyroid/clinic-arm2.png
+    caption: "The clinician view for a patient on levothyroxine, using a built-in example case (synthetic inputs): the guideline next step plus the model's risk estimate."
+  - src: ../../assets/projects/thyroid/clinic-arm1.png
+    caption: "The clinician view for a new patient, using a built-in example case (synthetic inputs)."
   - src: ../../assets/projects/thyroid/calibration.png
     caption: "Calibration on the external MIMIC-IV set, before and after isotonic calibration (ECE 0.029 → 0.020)."
   - src: ../../assets/projects/thyroid/latency.png

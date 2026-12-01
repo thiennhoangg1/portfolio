@@ -41,7 +41,7 @@ const beyond = [
     <span class="s">'games'</span>,
     <span class="s">'computer vision'</span>,
   ],
-  openTo: <span class="s">'SWE roles, 2027'</span>,
+  openTo: <span class="s">'SWE · ML · quant, 2027'</span>,
 {'}'};<span class="hc-caret"></span></code></pre>
       <figcaption class="hc-foot">
         <span class="hc-status"><span class="pulse"></span>Open to work</span>
@@ -60,12 +60,10 @@ const beyond = [
           <svg viewBox="0 0 60 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M50 4 C 30 6, 14 18, 10 42 M2 32 L10 44 L20 34"/></svg>
         </span>
         <a href="/resume" class="btn solid" data-magnetic>Resume</a>
-        <a href="#work" class="btn" data-magnetic>Projects ↓</a>
+        <a href={site.github} target="_blank" rel="noopener" class="btn" data-magnetic>GitHub ↗</a>
+        <a href={site.linkedin} target="_blank" rel="noopener" class="btn" data-magnetic>LinkedIn ↗</a>
         <a href={`mailto:${site.email}`} class="btn" data-magnetic>Email me</a>
-        <span class="hero-socials mono">
-          <a href={site.linkedin} target="_blank" rel="noopener" class="link-line">LinkedIn ↗</a>
-          <a href={site.github} target="_blank" rel="noopener" class="link-line">GitHub ↗</a>
-        </span>
+        <a href="#work" class="btn" data-magnetic>Projects ↓</a>
       </div>
       <div class="hero-clock mono" data-reveal style="--d:.7s">
         <span class="pulse" aria-hidden="true"></span>
@@ -78,7 +76,7 @@ const beyond = [
   <!-- Intro -->
   <section id="intro" class="wrap intro">
     <p class="intro-text display" data-reveal>
-      I build software people <em>actually use</em>: an AI career platform for 5,000+ students, an iOS triage app, and computer vision that turns hours of inventory counting into minutes.
+      I build software people <em>actually use</em>: a career platform piloted with 5,000+ students, an iOS triage app, and computer vision that turns hours of inventory counting into minutes.
     </p>
     <div class="currently">
       {currently.map((c, i) => (
@@ -253,7 +251,7 @@ const beyond = [
 
   .hero-headline { font-size: clamp(1.15rem, 1.6vw, 1.45rem); max-width: 52ch; color: var(--fg-2); }
   .hero-actions { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 3.6rem; }
-  .hero-socials { display: inline-flex; gap: 1.2rem; margin-left: 0.8rem; font-size: 0.85rem; }
+  @media (max-width: 640px) { .hero-actions { gap: 0.5rem; margin-top: 2.6rem; } .hero-actions .btn { padding: 0.7em 1.1em; font-size: 0.9rem; } }
   .hero-clock { margin-top: 2.5rem; display: flex; align-items: center; gap: 0.8rem; font-size: 0.8rem; flex-wrap: wrap; }
   .pulse { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 #3ddc84; animation: pulse 2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 10px transparent; } }

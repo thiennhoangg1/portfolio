@@ -14,7 +14,7 @@ export const site = {
   timezone: 'America/Chicago',
   roles: ['engineer', 'student', 'poet', 'songwriter'],
   /** One plain sentence under your name on the home page. */
-  headline: "Software engineer and CS master's student at WashU.",
+  headline: "Software engineer finishing an M.S. in CS at WashU (Dec 2026). Looking for new-grad software, ML, and quant roles.",
 };
 
 // `more: true` pages sit in the "More" dropdown on desktop so the main nav
@@ -35,7 +35,7 @@ export const currently = [
   { label: 'Teaching', value: 'Head TA, Intro to AI' },
   { label: 'Finishing', value: 'M.S. in CS, Dec 2026' },
   { label: 'Graduated', value: 'B.S. in Computer Science, WashU, Dec 2025' },
-  { label: 'Looking for', value: 'Software engineering roles, starting 2027' },
+  { label: 'Looking for', value: 'New-grad software, ML & quant roles, starting 2027' },
 ];
 
 export const education = {
@@ -73,10 +73,11 @@ export const whispers = [
   'I love your silence.',
 ];
 
-// Ranks shown on the About page ("Off the clock"). `proof` is a screenshot in src/assets/hobbies.
-export const ranks = [
-  { game: 'Chess', rank: '2286', detail: 'Rapid · Chess.com', proof: 'chess' },
-  { game: 'Valorant', rank: 'Immortal 3', detail: 'Peak rank', proof: 'valorant' },
+// Ranks shown on the About page ("Off the clock"). `proof` is a screenshot in src/assets/hobbies;
+// `url` is the public profile.
+export const ranks: { game: string; rank: string; detail: string; proof?: string; url?: string }[] = [
+  { game: 'Chess', rank: '2287', detail: 'Rapid · Chess.com (peak 2291)', proof: 'chess', url: 'https://www.chess.com/member/thien3tft' },
+  { game: 'Valorant', rank: 'Immortal 3', detail: 'Peak rank', proof: 'valorant', url: 'https://tracker.gg/valorant/profile/riot/thien%23tft/overview' },
   { game: 'Teamfight Tactics', rank: 'Grandmaster', detail: '' },
   { game: 'Overwatch', rank: 'Grandmaster', detail: '' },
   { game: 'Paladins', rank: 'Grandmaster', detail: '' },

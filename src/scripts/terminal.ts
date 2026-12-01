@@ -117,7 +117,7 @@ const commands: Record<string, { desc?: string; run: (c: Ctx) => Out }> = {
   },
   drive: { desc: 'explore the portfolio in 3D', run: () => { close(); setTimeout(startDrive, 250); return 'vroom. (esc to park)'; } },
   park: { run: () => { stopDrive(); return 'parked.'; } },
-  hobbies: { desc: 'ranks & hobbies', run: () => ['chess: 2286 rapid (chess.com)', 'valorant: immortal 3 (peak)', 'tft, overwatch, paladins: grandmaster', 'off the clock: rock climbing, weightlifting, reading'] },
+  hobbies: { desc: 'ranks & hobbies', run: () => [`chess: 2287 rapid, peak 2291 (${link('https://www.chess.com/member/thien3tft', 'chess.com/member/thien3tft')})`, `valorant: immortal 3 (peak) (${link('https://tracker.gg/valorant/profile/riot/thien%23tft/overview', 'tracker.gg: thien#tft')})`, 'tft, overwatch, paladins: grandmaster', 'off the clock: rock climbing, weightlifting, reading'] },
   order: { desc: 'order off my menu', run: () => go('/order') },
   recruiter: { desc: 'calm one-page view', run: () => { setRecruiter(!document.documentElement.classList.contains('recruiter')); return 'switching modes…'; } },
   poem: { run: () => `<i>${esc(data().whispers[Math.floor(Math.random() * data().whispers.length)])}</i>` },

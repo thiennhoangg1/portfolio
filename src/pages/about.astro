@@ -80,7 +80,7 @@ const proofs = Object.fromEntries(
           const proof = r.proof ? proofs[r.proof] : null;
           return (
             <li>
-              <span>{r.game}</span>
+              {r.url ? <a href={r.url} target="_blank" rel="noopener" class="link-line" title={`${r.game} profile`}>{r.game} ↗</a> : <span>{r.game}</span>}
               <span class="rank-value">
                 {r.rank}
                 {proof && <a href={proof.full} target="_blank" rel="noopener" class="mono proof" title={r.detail}>proof ↗</a>}

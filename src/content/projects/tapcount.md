@@ -7,6 +7,7 @@ stack: [Python, FastAPI, YOLO, Gemini, Claude, PyTorch]
 kind: side
 order: 4
 featured: true
+impact: "Counts stock from a photo and learns from every correction"
 ---
 
 Take a photo of a cooler, shelf, or delivery and TapCount counts how much of each beer you have. Your stock shows up as a virtual fridge with a photo of every item.

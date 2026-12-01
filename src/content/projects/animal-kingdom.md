@@ -7,6 +7,9 @@ stack: [Unity, C#]
 kind: game
 order: 6
 featured: true
+impact: "Playable in your browser"
+cover: ../../assets/projects/games/animal-kingdom.png
+coverAlt: "Animal Kingdom gameplay: animals stacked in the pit, with a frog waiting to drop"
 play: /games/animal-kingdom/index.html
 credits: Built with Andria Luo, Julia Cheon, and Sol for a video game programming course.
 ---

@@ -8,6 +8,17 @@ kind: side
 order: 3
 featured: true
 impact: "Handles ~$10K in daily sales, offline-capable"
+cover: ../../assets/projects/pos/order-screen.png
+coverAlt: "The POS order screen: menu categories on the left, the open check for table 1 on the right"
+gallery:
+  - src: ../../assets/projects/pos/kitchen-tickets.png
+    caption: "Sending an order splits it into tickets for the kitchen, sushi bar and server station (on-screen preview). Demo data."
+  - src: ../../assets/projects/pos/split-check.png
+    caption: "Paying a check, split three ways. Demo data."
+  - src: ../../assets/projects/pos/floor-plan.png
+    caption: "The floor plan, with seated tables and open checks. Demo data."
+  - src: ../../assets/projects/pos/staff-permissions.png
+    caption: "Staff accounts with role-based permissions. Demo accounts."
 ---
 
 A Windows touchscreen app built for the restaurant I help manage, designed to run on the computers behind the counter all day. It works offline and handles about $10K in sales a day.
@@ -23,5 +34,7 @@ A Windows touchscreen app built for the restaurant I help manage, designed to ru
 - **Updates:** auto-updating installers.
 
 ## Design notes
+
+Screenshots on this page come from the app running in a browser with demo staff and demo orders, not real restaurant data.
 
 Everything is designed for fingers: large buttons, an on-screen number pad for money, and an on-screen keyboard for names. You don't need a physical keyboard or mouse.
