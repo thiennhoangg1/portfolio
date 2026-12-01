@@ -29,6 +29,8 @@ const projects = defineCollection({
       play: z.string().optional(),
       link: z.string().url().optional(),
       repo: z.string().url().optional(),
+      /** Write-up as a PDF in /public, e.g. "/papers/study.pdf". */
+      paper: z.string().optional(),
       credits: z.string().optional(),
     }),
 });

@@ -20,7 +20,7 @@ const art = genArt(project.id, 1600, 900);
 const nextArt = genArt(next.id, 1600, 900);
 const demo = parseDemo(d.demo);
 const shots = d.gallery.map((g) => ('src' in g ? g : { src: g, caption: undefined }));
-const hasLinks = demo || d.play || d.link || d.repo;
+const hasLinks = demo || d.play || d.link || d.repo || d.paper;
 ---
 
 <Base title={d.title} description={d.tagline}>
@@ -41,6 +41,7 @@ const hasLinks = demo || d.play || d.link || d.repo;
           {demo && <a class="btn solid" href="#demo" data-magnetic>Watch demo ▶</a>}
           {d.play && <a class:list={['btn', { solid: !demo }]} href={d.play} target="_blank" rel="noopener" data-magnetic>Play in browser ▶</a>}
           {d.link && <a class:list={['btn', { solid: !demo && !d.play }]} href={d.link} target="_blank" rel="noopener" data-magnetic>Visit site ↗</a>}
+          {d.paper && <a class:list={['btn', { solid: !demo && !d.play && !d.link }]} href={d.paper} target="_blank" rel="noopener" data-magnetic>Paper (PDF) ↗</a>}
           {d.repo && <a class="btn" href={d.repo} target="_blank" rel="noopener" data-magnetic>Code ↗</a>}
         </div>
       )}

@@ -26,3 +26,6 @@ pnpm-debug.log*
 # raw song/poetry source files (web versions live in public/music)
 src/assets/songs/
 src/assets/poetry/
+
+# python bytecode from scripts/figures
+__pycache__/
