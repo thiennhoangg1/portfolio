@@ -5,7 +5,7 @@ year: "2026"
 role: Solo developer
 stack: [Python, FastAPI, YOLO, Gemini, Claude, PyTorch]
 kind: side
-order: 2
+order: 4
 featured: true
 ---
 

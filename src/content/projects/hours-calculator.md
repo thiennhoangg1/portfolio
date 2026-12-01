@@ -5,7 +5,7 @@ year: "2026"
 role: Solo developer
 stack: [Python, SQLite, Claude API]
 kind: side
-order: 8
+order: 10
 ---
 
 A local web app and command-line tool that totals regular hours, overtime, and pay for any period.

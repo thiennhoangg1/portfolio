@@ -1,10 +1,13 @@
 ---
-role: GRC Security Analyst Intern
+role: GRC Security Analyst
 org: Office of Information Security, WashU
 location: St. Louis, MO
 start: Oct 2023
-end: May 2025
+end: Jun 2026
 order: 7
 tags: [Risk, NIST, HIPAA, OneTrust]
 ---
-- Conducted 50+ risk assessments of university systems and AI products in OneTrust, reviewing cloud architecture against NIST and HIPAA standards.
+- Assessed security risk for 60+ vendors and 50+ university systems and AI tools, and wrote up assessments for the CISO.
+- Tracked 30+ NIST and HIPAA gaps through to remediation.
+- Co-designed an AI risk-review workflow based on the NIST AI RMF.
+- Built 10 OneTrust assessment templates used by 10 analysts.

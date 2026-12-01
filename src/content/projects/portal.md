@@ -1,17 +1,19 @@
 ---
 title: Portal Career Discovery
-tagline: An AI career exploration platform used by 5K+ students at WashU and ASU.
+tagline: A career exploration platform piloted with 5K+ students at WashU and Arizona State.
 year: "2025"
-role: Software developer
-stack: [React, TypeScript, Node.js, PostgreSQL]
+role: Software developer intern
+stack: [React, TypeScript, Node.js, PostgreSQL, AWS]
 kind: work
 featured: true
-order: 6
+impact: "Career matching across 250+ careers, +15% match engagement"
+order: 8
 link: https://portalcareerdiscovery.com
 cover: ./images/portal.png
 ---
 
-Full-stack work on an AI-driven platform that helps students discover careers.
+Full-stack work on a platform that helps students discover careers. I shipped 12 features across React, TypeScript, Node.js, PostgreSQL, and AWS.
 
-- Built an AI skill development module and a recommendation system for personalized career matches.
-- Shipped Q&A across 250+ careers, used by 5K+ students across WashU and Arizona State.
+- **Career matching:** a quiz that matches students to careers across 250+ options, which raised match engagement by 15%.
+- **Skill Development:** built end to end, with insights from industry professionals on the platform, career videos, and AI-generated quizzes.
+- **Design and quality:** led the UI design; CI runs the tests on every pull request.

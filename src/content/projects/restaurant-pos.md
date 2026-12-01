@@ -5,11 +5,12 @@ year: "2026"
 role: Solo developer
 stack: [Electron, React, TypeScript, Vite]
 kind: side
-order: 1
+order: 3
 featured: true
+impact: "Handles ~$10K in daily sales, offline-capable"
 ---
 
-A Windows touchscreen app built for the restaurant I manage, designed to run on the computers behind the counter all day.
+A Windows touchscreen app built for the restaurant I help manage, designed to run on the computers behind the counter all day. It works offline and handles about $10K in sales a day.
 
 ## What it does
 
@@ -18,7 +19,8 @@ A Windows touchscreen app built for the restaurant I manage, designed to run on 
 - **Tip closeout:** the nightly tip split, calculated per shift.
 - **History & payroll:** a calendar of saved closeouts, plus payroll that combines tips with clocked hours and wages.
 - **Timesheets:** a weekly hours grid with overtime flags; managers can fix missed punches and export a CSV.
-- **Employees & permissions:** staff accounts, PINs, and per-person access.
+- **Employees & permissions:** staff accounts, PINs, and role-based access.
+- **Updates:** auto-updating installers.
 
 ## Design notes
 

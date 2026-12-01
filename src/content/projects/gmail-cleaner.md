@@ -5,7 +5,7 @@ year: "2026"
 role: Solo developer
 stack: [Python, Gmail API, OAuth]
 kind: side
-order: 9
+order: 11
 ---
 
 A small script that bulk-deletes Gmail messages matching any search query, such as everything older than three years.

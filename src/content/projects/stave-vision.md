@@ -5,7 +5,7 @@ year: "2025"
 role: ML developer
 stack: [YOLOv8, PyTorch, OpenCV]
 kind: work
-order: 7
+order: 9
 ---
 
 With WashU's Engineering Test Kitchen, I built a YOLOv8 pipeline that detects and counts wooden staves from inventory photos.

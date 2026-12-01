@@ -5,7 +5,7 @@ year: "2026"
 role: Game developer, team of 4
 stack: [Unity, C#]
 kind: game
-order: 4
+order: 6
 featured: true
 play: /games/animal-kingdom/index.html
 credits: Built with Andria Luo, Julia Cheon, and Sol for a video game programming course.
