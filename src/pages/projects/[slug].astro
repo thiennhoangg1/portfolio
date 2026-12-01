@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { genArt } from '../../lib/genart';
 import { parseDemo } from '../../lib/video';
@@ -21,9 +21,11 @@ const nextArt = genArt(next.id, 1600, 900);
 const demo = parseDemo(d.demo);
 const shots = d.gallery.map((g) => ('src' in g ? g : { src: g, caption: undefined }));
 const hasLinks = demo || d.play || d.link || d.repo || d.paper;
+const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpeg' })).src : undefined;
+const metaDesc = [d.tagline, d.impact].filter(Boolean).join(' ');
 ---
 
-<Base title={d.title} description={d.tagline}>
+<Base title={d.title} description={metaDesc} image={og}>
   <article>
     <header class="wrap phead">
       <a href="/projects" class="back mono link-line" data-reveal>← All projects</a>

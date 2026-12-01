@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Lost">
+<Base title="Lost" noindex>
   <section class="wrap lost">
     <h1 class="display big" data-split="load">4<em>0</em>4</h1>
     <p class="lede" data-lost-msg>This page wandered off. It's somewhere in the box below. Catch it.</p>
@@ -13,6 +13,8 @@ import Base from '../layouts/Base.astro';
     </div>
     <div class="actions">
       <a href="/" class="btn solid" data-magnetic>Take me home</a>
+      <a href="/projects" class="btn" data-magnetic>See projects</a>
+      <a href="/resume.pdf" class="btn" data-magnetic>Resume (PDF)</a>
       <button type="button" class="btn" data-term-open data-magnetic>Open terminal</button>
     </div>
   </section>

@@ -17,20 +17,23 @@ ASSETS = ROOT / "src" / "assets" / "projects"
 JOBS = [
     ("stave-pipeline.html", {}, "stave/pipeline-illustration.png"),
     ("cafe-mochi-architecture.html", {}, "pos/architecture-diagram.png"),
+    ("og-default.html", {}, "../../../public/og.png"),
     ("tapcount.html", {}, "illustrations/tapcount.png"),
     ("game-prototypes.html", {}, "illustrations/game-prototypes.png"),
 ]
 
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome", headless=True, args=["--allow-file-access-from-files"])
-    page = browser.new_page(viewport={"width": 1000, "height": 700}, device_scale_factor=2)
+    page = browser.new_page(viewport={"width": 1240, "height": 700}, device_scale_factor=2)
+    og = browser.new_page(viewport={"width": 1240, "height": 700}, device_scale_factor=1)
     for html, params, out in JOBS:
         url = (ILL / html).as_uri() + ("?" + urlencode(params) if params else "")
-        page.goto(url)
-        page.evaluate("document.fonts.ready")
-        page.wait_for_timeout(300)
+        pg = og if html.startswith("og-") else page
+        pg.goto(url)
+        pg.evaluate("document.fonts.ready")
+        pg.wait_for_timeout(300)
         dest = ASSETS / out
         dest.parent.mkdir(parents=True, exist_ok=True)
-        page.locator("#art").screenshot(path=str(dest))
-        print("wrote", dest.relative_to(ROOT))
+        pg.locator("#art").screenshot(path=str(dest.resolve()))
+        print("wrote", dest.resolve().relative_to(ROOT))
     browser.close()
