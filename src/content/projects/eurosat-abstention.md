@@ -5,14 +5,17 @@ year: "2026"
 role: Solo researcher
 stack: [Python, PyTorch, torchvision, NumPy, SciPy]
 kind: side
-order: 2.5
+order: 4
+areas: [ml]
 featured: true
 impact: "Abstaining cuts clean error 86%, but heavy noise makes the model abstain less, not more"
 paper: /papers/eurosat-abstention.pdf
-cover: ../../assets/projects/eurosat/shift-abstention.png
-cardImage: ../../assets/projects/eurosat/card-cover.png
-coverAlt: "Line charts: as Gaussian noise grows, accuracy and abstention both fall; under cloud, abstention rises"
+cover: ../../assets/projects/eurosat/cover-tiles.png
+coverCaption: "Real EuroSAT tiles, and one tile under the study's noise and cloud corruptions. Imagery: EuroSAT (Helber et al.), MIT license."
+coverAlt: "A mosaic of EuroSAT satellite tiles, one column per land-cover class, above one residential tile degrading through noise and cloud"
 gallery:
+  - src: ../../assets/projects/eurosat/shift-abstention.png
+    caption: "As noise grows, the model abstains less while accuracy collapses; under cloud, abstention rises."
   - src: ../../assets/projects/eurosat/risk-coverage.png
     caption: "On clean images, answering only the 90% the model is most confident about cuts error from 1.91% to 0.27%."
   - src: ../../assets/projects/eurosat/examples.png

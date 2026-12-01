@@ -5,9 +5,10 @@ year: "2025"
 role: Technical co-founder
 stack: [Swift, CoreML, LLMs]
 kind: work
-featured: true
+featured: false
 impact: "150 TestFlight beta users; triage validated with clinicians"
-order: 7
+order: 6
+areas: [ml, software]
 link: https://www.tri-snap.com/
 cover: ../../assets/projects/luna/luna-app-demo.png
 coverCaption: "Luna app demo"

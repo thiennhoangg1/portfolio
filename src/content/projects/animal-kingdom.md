@@ -5,8 +5,9 @@ year: "2026"
 role: Game developer
 stack: [Unity, C#]
 kind: game
-order: 6
-featured: true
+order: 8
+areas: [games]
+featured: false
 impact: "Playable in your browser"
 cover: ../../assets/projects/games/animal-kingdom.png
 coverAlt: "Animal Kingdom gameplay: animals stacked in the pit, with a frog waiting to drop"

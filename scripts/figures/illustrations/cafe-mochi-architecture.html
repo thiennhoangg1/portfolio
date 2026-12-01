@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Cafe Mochi POS architecture DIAGRAM (from the code audit; not a screenshot). Rendered by render_illustrations.py. -->
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: Fredoka; src: url(../../../node_modules/@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2) format('woff2'); font-weight: 300 700; }
+  @font-face { font-family: Mono; src: url(../../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 100 800; }
+  @font-face { font-family: Inter; src: url(../../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+  html, body { margin: 0; }
+  .t { font-family: Fredoka; font-weight: 600; fill: #1d1a24; }
+  .m { font-family: Mono; fill: #57525e; letter-spacing: .06em; }
+  .i { font-family: Inter; fill: #1d1a24; }
+  .lbl { font-family: Mono; fill: #1d1a24; font-size: 11.5px; }
+</style></head>
+<body>
+<svg id="art" width="960" height="600" viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1d1a24" opacity="0.08"/></pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d1a24"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e4573a"/></marker>
+  </defs>
+  <rect width="960" height="600" fill="#fdf9f0"/><rect width="960" height="600" fill="url(#dots)"/>
+  <text x="36" y="52" class="t" font-size="28">How the POS fits together</text>
+  <text x="36" y="78" class="m" font-size="12">DIAGRAM · RESTAURANT LAN, NO CLOUD DEPENDENCY</text>
+
+  <!-- LAN boundary -->
+  <rect x="24" y="100" width="912" height="404" rx="20" fill="none" stroke="#1d1a24" stroke-width="1.5" stroke-dasharray="7 7"/>
+  <text x="44" y="124" class="m" font-size="11">RESTAURANT LAN</text>
+
+  <!-- Main station -->
+  <g transform="translate(330,150)">
+    <rect x="5" y="5" width="300" height="200" rx="16" fill="#1d1a24"/>
+    <rect width="300" height="200" rx="16" fill="#ff6b4a" stroke="#1d1a24" stroke-width="2"/>
+    <text x="20" y="34" class="t" font-size="21">Main station</text>
+    <text x="20" y="56" class="lbl">Electron 38 · React 19 · TypeScript</text>
+    <g class="i" font-size="13.5">
+      <text x="20" y="88">• holds the data, assigns ticket numbers</text>
+      <text x="20" y="110">• atomic temp-file + rename writes</text>
+      <text x="20" y="132">• 60-day rolling backups</text>
+      <text x="20" y="154">• orders &gt; 14 days → monthly archives</text>
+      <text x="20" y="176">• money in integer cents</text>
+    </g>
+  </g>
+
+  <!-- Clients -->
+  <g transform="translate(56,160)">
+    <rect x="5" y="5" width="200" height="74" rx="14" fill="#1d1a24"/>
+    <rect width="200" height="74" rx="14" fill="#8cc8ff" stroke="#1d1a24" stroke-width="2"/>
+    <text x="16" y="30" class="t" font-size="17">Touchscreen 2</text>
+    <text x="16" y="54" class="lbl">client station</text>
+  </g>
+  <g transform="translate(56,282)">
+    <rect x="5" y="5" width="200" height="74" rx="14" fill="#1d1a24"/>
+    <rect width="200" height="74" rx="14" fill="#8cc8ff" stroke="#1d1a24" stroke-width="2"/>
+    <text x="16" y="30" class="t" font-size="17">More clients</text>
+    <text x="16" y="54" class="lbl">same protocol</text>
+  </g>
+  <!-- sync arrows -->
+  <path d="M262 186 L326 186" stroke="#1d1a24" stroke-width="2.2" marker-end="url(#a)"/>
+  <text x="294" y="162" class="lbl" font-size="10.5" text-anchor="middle">HTTP</text><text x="294" y="176" class="lbl" font-size="10.5" text-anchor="middle">patch</text>
+  <path d="M326 214 L262 214" stroke="#e4573a" stroke-width="2.2" marker-end="url(#ao)"/>
+  <text x="294" y="232" class="lbl" font-size="10.5" text-anchor="middle" style="fill:#c2412a">SSE push</text>
+  <path d="M262 318 C 300 318, 300 260, 326 260" stroke="#1d1a24" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="5 5"/>
+  <text x="56" y="390" class="lbl" font-size="10.5">discovery: UDP broadcast · pairing: 6-digit code</text>
+  <text x="56" y="406" class="lbl" font-size="10.5">SSE heartbeat + automatic reconnect</text>
+
+  <!-- Printers -->
+  <g transform="translate(700,150)">
+    <text x="0" y="0" class="m" font-size="11">ESC/POS · RAW TCP :9100</text>
+    <g transform="translate(0,14)">
+      <rect x="4" y="4" width="200" height="50" rx="12" fill="#1d1a24"/><rect width="200" height="50" rx="12" fill="#ffd84d" stroke="#1d1a24" stroke-width="2"/>
+      <text x="16" y="31" class="t" font-size="16">Kitchen printer</text></g>
+    <g transform="translate(0,78)">
+      <rect x="4" y="4" width="200" height="50" rx="12" fill="#1d1a24"/><rect width="200" height="50" rx="12" fill="#ffd84d" stroke="#1d1a24" stroke-width="2"/>
+      <text x="16" y="31" class="t" font-size="16">Sushi bar printer</text></g>
+    <g transform="translate(0,142)">
+      <rect x="4" y="4" width="200" height="50" rx="12" fill="#1d1a24"/><rect width="200" height="50" rx="12" fill="#ffd84d" stroke="#1d1a24" stroke-width="2"/>
+      <text x="16" y="31" class="t" font-size="16">Server station printer</text></g>
+    <text x="0" y="222" class="lbl" font-size="10.5">route: item → category →</text>
+    <text x="0" y="238" class="lbl" font-size="10.5">kitchen default</text>
+    <text x="0" y="258" class="lbl" font-size="10.5">USB fallback: silent</text>
+    <text x="0" y="274" class="lbl" font-size="10.5">Windows printing</text>
+  </g>
+  <path d="M636 200 L694 189" stroke="#1d1a24" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M636 250 L694 253" stroke="#1d1a24" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M636 300 L694 317" stroke="#1d1a24" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Releases (outside LAN) -->
+  <g transform="translate(300,530)">
+    <rect x="4" y="4" width="360" height="52" rx="12" fill="#1d1a24"/>
+    <rect width="360" height="52" rx="12" fill="#c7b3ff" stroke="#1d1a24" stroke-width="2"/>
+    <text x="16" y="22" class="t" font-size="15">GitHub Releases</text>
+    <text x="16" y="40" class="lbl" font-size="10.5">electron-updater · sha512 · installs on quit</text>
+  </g>
+  <path d="M480 526 L480 360" stroke="#1d1a24" stroke-width="2" stroke-dasharray="4 6" marker-end="url(#a)"/>
+  <text x="490" y="470" class="lbl" font-size="10.5">updates only</text>
+</svg>
+</body></html>

@@ -155,8 +155,34 @@ def fig_benchmark() -> None:
     style.save(fig, SLUG, "kernel-benchmark")
 
 
+def cover_art() -> None:
+    """Card/page cover: an axis-free render of the REAL long-short equity curves (0/5/10/20 bp)."""
+    daily = pd.read_csv(RES / "daily_dec_ear.csv", parse_dates=["Date"]).set_index("Date")
+    daily = daily.loc[daily.index[np.argmax(daily["turnover"].values > 0)]:]
+    fig = plt.figure(figsize=style.SIZE)
+    ax = fig.add_axes([0, 0, 1, 0.70])
+    ax.set_axis_off()
+    shades = [(0, ACCENT, 1.0), (5, "#ffd84d", 1.0), (10, "#8cc8ff", 1.0), (20, "#3a6ea5", 1.0)]
+    t = np.arange(len(daily))
+    curves = {bp: np.log(np.cumprod(1 + daily["gross"].values - daily["turnover"].values * bp / 1e4)) for bp, _, _ in shades}
+    floor = min(c.min() for c in curves.values()) - 0.4
+    for bp, color, a in shades:
+        c = curves[bp]
+        ax.fill_between(t, floor, c, color=color, alpha=a, linewidth=0)
+        ax.plot(t, c, color=INK, linewidth=1.4)
+    ax.set_xlim(0, len(t) - 1)
+    ax.set_ylim(floor, max(c.max() for c in curves.values()) + 0.25)
+    fig.text(0.05, 0.93, "RESEARCH · QUANT FINANCE", fontsize=10, color=MUTED, family="monospace", va="top")
+    fig.text(0.05, 0.87, "Post-earnings drift", fontsize=34, fontweight="bold", color=INK, va="top")
+    fig.text(0.05, 0.79, "64,238 earnings events · C++ kernel · honest t-stats", fontsize=12, color=MUTED, va="top")
+    fig.text(0.95, 0.035, "Long-short equity curves, 2005–2026, at 0 / 5 / 10 / 20 bp costs (log scale, real data)",
+             ha="right", fontsize=8, color="#fdf9f0")
+    style.save(fig, SLUG, "cover-art")
+
+
 if __name__ == "__main__":
     style.apply()
     fig_car_by_decile()
     fig_cumulative()
     fig_benchmark()
+    cover_art()

@@ -1,17 +1,20 @@
 ---
-title: Post-Earnings Drift Event Study
+title: Post-Earnings Drift Event Study & C++ Kernel
 tagline: Do stocks keep drifting after earnings surprises? A 21-year event study with honest statistics, and a C++ kernel to run it fast.
 year: "2026"
 role: Solo researcher & developer
 stack: [Python, C++17, pybind11, NumPy, pandas]
 kind: side
-order: 1
+order: 2
+areas: [quant, software]
 featured: true
 impact: "64,238 earnings events tested; the drift doesn't survive honest t-stats or trading costs"
-cover: ../../assets/projects/pead/car-by-decile.png
-cardImage: ../../assets/projects/pead/card-cover.png
-coverAlt: "Bar chart of 20-day abnormal returns by surprise decile for two signals, with Newey-West error bars"
+cover: ../../assets/projects/pead/cover-art.png
+coverCaption: "Artistic render of real data: the long-short equity curves at 0, 5, 10 and 20 bp of trading cost, 2005–2026."
+coverAlt: "Layered area art of the strategy's real equity curves at four cost levels, falling further as costs rise"
 gallery:
+  - src: ../../assets/projects/pead/car-by-decile.png
+    caption: "Drift by surprise decile, with Newey-West error bars. The announcement-return spread is +0.50% (t 3.0 naive, 1.1 Newey-West); the EPS sort shows no drift."
   - src: ../../assets/projects/pead/long-short-costs.png
     caption: "Growth of $1 in the long-short portfolio at 0, 5, 10 and 20 bp of trading cost. It breaks even around 6 bp."
   - src: ../../assets/projects/pead/kernel-benchmark.png

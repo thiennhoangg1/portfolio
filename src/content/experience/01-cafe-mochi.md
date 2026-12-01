@@ -9,7 +9,7 @@ current: true
 tags: [Electron, React, TypeScript, Python, Next.js, PostgreSQL]
 ---
 - Help manage a restaurant with 25+ staff: scheduling, service, and nightly closeouts.
-- Built an offline-capable touchscreen POS (Electron, React, TypeScript) that handles ~$10K in daily sales: orders, split checks, voids, and ticket routing to 3 kitchen printers.
-- Added a PIN time clock, timesheets that flag overtime, role-based permissions, and installers that update themselves.
+- Built a touchscreen POS (Electron, React, TypeScript) that runs entirely on the restaurant LAN with no cloud dependency and handles ~$10K in daily sales: orders, split checks, voids, and ticket routing to 3 kitchen printers.
+- Added role-based permissions and installers that update themselves, plus a PIN time clock and overtime timesheets (built; currently disabled).
 - Wrote a Python payroll engine for federal and Missouri withholding, backed by 23 unit tests, that turned hours of manual biweekly payroll into a ~10-minute run.
 - Built a Next.js + PostgreSQL app for the nightly tip closeout (see Projects).

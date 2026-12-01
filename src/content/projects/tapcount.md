@@ -5,8 +5,9 @@ year: "2026"
 role: Solo developer
 stack: [Python, FastAPI, YOLO, Gemini, Claude, PyTorch]
 kind: side
-order: 4
-featured: true
+order: 9
+areas: [ml, software]
+featured: false
 cover: ../../assets/projects/illustrations/tapcount.png
 coverCaption: "Illustration"
 coverAlt: "Illustration of a cooler with numbered boxes drawn around the drinks the app has counted"

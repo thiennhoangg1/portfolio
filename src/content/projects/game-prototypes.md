@@ -5,7 +5,9 @@ year: "2026"
 role: Solo developer
 stack: [Unity, C#]
 kind: game
-order: 12
+order: 10
+areas: [games]
+featured: false
 cover: ../../assets/projects/illustrations/game-prototypes.png
 coverCaption: "Illustration"
 coverAlt: "Illustration: tiles for each prototype, from movement and a physics maze to a platformer, space shooter, cameras and a tilemap adventure"

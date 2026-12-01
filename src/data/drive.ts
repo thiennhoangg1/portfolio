@@ -101,7 +101,7 @@ export const landmarks: Landmark[] = [
     title: 'Café life',
     blurb: 'Software I built that a working restaurant runs on.',
     sections: ['order'],
-    projects: ['restaurant-pos', 'tapcount', 'hours-calculator'],
+    projects: ['cafe-mochi-platform', 'tapcount'],
     experience: ['01-cafe-mochi'],
   },
   {
@@ -135,9 +135,9 @@ export const landmarks: Landmark[] = [
   {
     id: 'tokyo', name: 'Tokyo Tower', place: 'Tokyo, Japan', region: 'world',
     x: 132, z: 30, pad: { x: 118, z: 16 },
-    title: 'Side projects',
-    blurb: 'Small tools that remove one annoying task from someone\'s day.',
-    projects: ['cafe-mochi-tips', 'mo-payroll'],
+    title: 'Research & side projects',
+    blurb: 'Studies on real data with honest statistics, plus things I build for fun.',
+    projects: ['pead-event-study', 'eurosat-abstention'],
     catchKind: 'side',
   },
 ];

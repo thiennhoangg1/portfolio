@@ -5,7 +5,9 @@ year: "2025"
 role: ML developer
 stack: [YOLOv8, PyTorch, OpenCV]
 kind: work
-order: 9
+order: 7
+areas: [ml]
+featured: false
 cover: ../../assets/projects/stave/pipeline-illustration.png
 coverCaption: "Pipeline illustration (not real output)"
 coverAlt: "Illustration of the pipeline: a drawn pile of staves, the YOLOv8 detector, bounding boxes around each stave, and the resulting count"

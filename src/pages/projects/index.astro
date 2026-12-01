@@ -11,10 +11,12 @@ const previews = await Promise.all(
 );
 const kinds = [
   { key: 'all', label: 'All' },
-  { key: 'work', label: 'Work' },
-  { key: 'side', label: 'Side projects' },
-  { key: 'game', label: 'Games' },
+  { key: 'software', label: 'Software' },
+  { key: 'ml', label: 'ML' },
+  { key: 'quant', label: 'Quant' },
+  { key: 'games', label: 'Games' },
 ];
+const areas = (p: (typeof projects)[number]) => (p.data.areas.length ? p.data.areas : [p.data.kind === 'game' ? 'games' : 'software']).join(' ');
 ---
 
 <Base title="Projects" description="Projects by Thien Hoang: healthcare AI, full-stack products, games, and tools for small businesses.">
@@ -24,7 +26,7 @@ const kinds = [
       <div class="filters" role="group" aria-label="Filter projects">
         {kinds.map((k, i) => (
           <button type="button" class:list={['filter', { on: i === 0 }]} data-filter={k.key} aria-pressed={i === 0 ? 'true' : 'false'}>
-            {k.label} <sup>{k.key === 'all' ? projects.length : projects.filter((p) => p.data.kind === k.key).length}</sup>
+            {k.label} <sup>{k.key === 'all' ? projects.length : projects.filter((p) => areas(p).split(' ').includes(k.key)).length}</sup>
           </button>
         ))}
       </div>
@@ -38,7 +40,7 @@ const kinds = [
   <section class="wrap" data-projects data-layout="list">
     <ul class="plist" data-hover-list>
       {projects.map((p, i) => (
-        <li data-kind={p.data.kind} data-reveal style={`--d:${i * 0.04}s`}>
+        <li data-kind={areas(p)} data-reveal style={`--d:${i * 0.04}s`}>
           <a href={`/projects/${p.id}`} class="prow" data-preview={previews[i]} data-cursor="open">
             <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
             <span class="prow-title display">{p.data.title}</span>
@@ -50,7 +52,7 @@ const kinds = [
     </ul>
     <div class="pgrid">
       {projects.map((p, i) => (
-        <div data-kind={p.data.kind} class="pgrid-item"><ProjectCard project={p} index={i} /></div>
+        <div data-kind={areas(p)} class="pgrid-item"><ProjectCard project={p} index={i} /></div>
       ))}
     </div>
   </section>
@@ -68,7 +70,7 @@ const kinds = [
       filters.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       const k = b.dataset.filter;
       root.querySelectorAll<HTMLElement>('[data-kind]').forEach((el) => {
-        const show = k === 'all' || el.dataset.kind === k;
+        const show = k === 'all' || (el.dataset.kind ?? '').split(' ').includes(k!);
         el.classList.toggle('hide', !show);
       });
     }));

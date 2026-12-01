@@ -12,6 +12,8 @@ const projects = defineCollection({
       role: z.string(),
       stack: z.array(z.string()),
       kind: z.enum(['work', 'side', 'game']),
+      /** Filter groups on the projects page. */
+      areas: z.array(z.enum(['software', 'ml', 'quant', 'games'])).default([]),
       order: z.number().default(99),
       featured: z.boolean().default(false),
       /** One-line result shown on cards, e.g. "Runs the front of house every night". */

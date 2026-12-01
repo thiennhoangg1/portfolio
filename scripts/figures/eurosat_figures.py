@@ -97,8 +97,59 @@ def examples_png() -> None:
     print(f"wrote {out}")
 
 
+def cover_mosaic() -> None:
+    """Card/page cover: a mosaic of real EuroSAT RGB tiles plus one tile degrading under the
+    study's own noise and cloud perturbations. Dataset: EuroSAT (Helber et al.), MIT license."""
+    import sys
+    import torch
+    sys.path.insert(0, str(REPO / "src"))
+    from eurosat_abstention import perturb
+
+    d = np.load(REPO / "data" / "eurosat_uint8.npz")
+    x, y, classes = d["x"], d["y"], list(d["classes"])
+    rng = np.random.default_rng(7)
+    cols, rows = 10, 3
+    picks = [rng.choice(np.flatnonzero(y == c), rows, replace=False) for c in range(cols)]
+
+    fig = plt.figure(figsize=style.SIZE)
+    style.header(fig, "When should a satellite classifier say “I don’t know”?",
+                 "Real EuroSAT tiles, one column per land-cover class")
+    gx, gw, gy, gh, gap = 0.035, 0.93, 0.43, 0.375, 0.006
+    tw, th = (gw - gap * (cols - 1)) / cols, (gh - gap * (rows - 1)) / rows
+    for c in range(cols):
+        for r in range(rows):
+            ax = fig.add_axes([gx + c * (tw + gap), gy + (rows - 1 - r) * (th + gap), tw, th])
+            ax.imshow(x[picks[c][r]].transpose(1, 2, 0), interpolation="nearest")
+            ax.axis("off")
+        fig.text(gx + c * (tw + gap) + tw / 2, gy - 0.022, classes[c].replace("HerbaceousVegetation", "Herbaceous")
+                 .replace("PermanentCrop", "Perm. crop").replace("AnnualCrop", "Annual crop"),
+                 ha="center", va="top", fontsize=7.5, color=MUTED)
+
+    # one tile degrading
+    idx = picks[7][0]  # a Residential tile
+    base = torch.from_numpy(x[idx:idx + 1].astype(np.float32) / 255)
+    steps = [("clean", base)]
+    for p, label in (("noise", "noise"), ("cloud", "cloud")):
+        for sev in (1, 2, 3):
+            g = torch.Generator().manual_seed(100 + sev)
+            steps.append((f"{label} {sev}", perturb.apply(base.clone(), p, sev, g)))
+    fig.text(gx, 0.315, "ONE TILE, DEGRADING", fontsize=9, color=INK, family="monospace")
+    n = len(steps)
+    sw = (gw - gap * 2 * (n - 1)) / n
+    for i, (label, img) in enumerate(steps):
+        ax = fig.add_axes([gx + i * (sw + 2 * gap), 0.085, sw, 0.19])
+        ax.imshow(img[0].permute(1, 2, 0).numpy(), interpolation="nearest")
+        ax.set_xticks([]); ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_visible(True); sp.set_color(ACCENT if i == 0 else INK); sp.set_linewidth(2 if i == 0 else 1)
+        fig.text(gx + i * (sw + 2 * gap) + sw / 2, 0.062, label, ha="center", va="top", fontsize=8.5, color=MUTED)
+    fig.text(0.965, 0.022, "Imagery: EuroSAT (Helber et al.), MIT license", ha="right", fontsize=7.5, color=MUTED)
+    style.save(fig, SLUG, "cover-tiles")
+
+
 if __name__ == "__main__":
     style.apply()
     fig_shift()
     fig_risk_coverage()
     examples_png()
+    cover_mosaic()

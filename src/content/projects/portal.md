@@ -5,9 +5,10 @@ year: "2025"
 role: Software developer intern
 stack: [React, TypeScript, Node.js, PostgreSQL, AWS]
 kind: work
-featured: true
+featured: false
 impact: "Career matching across 250+ careers, +15% match engagement"
-order: 8
+order: 5
+areas: [software]
 link: https://portalcareerdiscovery.com
 cover: ../../assets/projects/portal/skill-path.png
 coverAlt: "Skill Development learning path: a completed node marked Done, a Streak +1 badge, and a Career Readiness gauge"
