@@ -8,6 +8,7 @@ kind: game
 order: 10
 areas: [games]
 featured: false
+impact: "A new mechanic every week, from physics mazes to tilemap adventures"
 cover: ../../assets/projects/illustrations/game-prototypes.png
 coverCaption: "Illustration"
 coverAlt: "Illustration: tiles for each prototype, from movement and a physics maze to a platformer, space shooter, cameras and a tilemap adventure"
