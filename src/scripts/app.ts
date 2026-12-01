@@ -5,8 +5,6 @@ import { initSmooth } from './smooth';
 import { initCursor } from './cursor';
 import { initTheme } from './theme';
 import { initSound, setSound, soundOn } from './sound';
-import { initTerminal } from './terminal';
-import { initEggs } from './eggs';
 import { initMiniPlayer } from './audio';
 import { initClock } from './pages';
 import { initDriveMode } from './driveMode';
@@ -23,8 +21,6 @@ initSmooth();
 initCursor();
 initTheme();
 initSound();
-initTerminal();
-initEggs();
 initMiniPlayer();
 initClock();
 initDriveMode();
@@ -77,3 +73,12 @@ document.addEventListener('astro:page-load', () => {
 });
 
 startLifecycle();
+
+// Non-critical extras (terminal, easter eggs) load once the page is idle so they stay off the
+// critical path for first paint.
+const idle = (cb: () => void) =>
+  'requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 600);
+idle(() => {
+  import('./terminal').then((m) => m.initTerminal());
+  import('./eggs').then((m) => m.initEggs());
+});
