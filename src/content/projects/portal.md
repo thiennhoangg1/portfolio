@@ -7,7 +7,7 @@ stack: [React, TypeScript, Node.js, PostgreSQL, AWS]
 kind: work
 featured: false
 impact: "Career matching across 250+ careers, +15% match engagement"
-order: 5
+order: 6
 areas: [software]
 link: https://portalcareerdiscovery.com
 cover: ../../assets/projects/portal/skill-path.png

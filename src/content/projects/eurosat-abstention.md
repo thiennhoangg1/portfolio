@@ -1,15 +1,14 @@
 ---
 title: "When Should a Satellite Classifier Say \"I Don't Know\"?"
-tagline: A study of how image classifiers abstain on satellite imagery, and how that breaks when the images get worse. Written up as a 6-page workshop-style paper.
+tagline: A study of how image classifiers abstain on satellite imagery, and how that breaks when the images get worse. Written up as a workshop-style report (paper in review).
 year: "2026"
 role: Solo researcher
 stack: [Python, PyTorch, torchvision, NumPy, SciPy]
 kind: side
-order: 4
+order: 5
 areas: [ml]
-featured: true
+featured: false
 impact: "Abstaining cuts clean error 86%, but heavy noise makes the model abstain less, not more"
-paper: /papers/eurosat-abstention.pdf
 cover: ../../assets/projects/eurosat/cover-tiles.png
 coverCaption: "Real EuroSAT tiles, and one tile under the study's noise and cloud corruptions. Imagery: EuroSAT (Helber et al.), MIT license."
 coverAlt: "A mosaic of EuroSAT satellite tiles, one column per land-cover class, above one residential tile degrading through noise and cloud"

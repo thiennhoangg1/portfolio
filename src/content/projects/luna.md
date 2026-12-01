@@ -7,7 +7,7 @@ stack: [Swift, CoreML, LLMs]
 kind: work
 featured: false
 impact: "150 TestFlight beta users; triage validated with clinicians"
-order: 6
+order: 7
 areas: [ml, software]
 link: https://www.tri-snap.com/
 cover: ../../assets/projects/luna/luna-app-demo.png

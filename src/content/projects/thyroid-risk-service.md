@@ -5,7 +5,7 @@ year: "2026"
 role: Solo developer
 stack: [Python, XGBoost, scikit-learn, FastAPI, Docker, SHAP]
 kind: side
-order: 3
+order: 4
 areas: [ml, software]
 featured: true
 impact: "Beats the guideline rule on 25,282 external events: AUROC 0.742 vs 0.672"
