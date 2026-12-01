@@ -1,6 +1,6 @@
 ---
 title: Cafe Mochi Restaurant Platform
-tagline: Production software running a 25+ staff restaurant (~$10K daily sales).
+tagline: The POS, payroll, and staff tools a 25+ person family restaurant runs on every day.
 year: "2026"
 role: Solo developer
 stack: [Electron, React, TypeScript, Vite, Python, Next.js, PostgreSQL, SQLite]
