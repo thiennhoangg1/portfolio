@@ -1,6 +1,6 @@
 ---
 role: Head Teaching Assistant
-org: McKelvey School of Engineering, WashU
+org: WashU Computer Science & Engineering
 location: St. Louis, MO
 start: Aug 2023
 end: Present
@@ -8,12 +8,7 @@ order: 3
 current: true
 tags: [AI, Data Science, Teaching]
 ---
-- Lead a team of 8 TAs for Intro to AI, a course of 400+ students.
-- Co-write assignments and exams, run office hours and review sessions, and teach some class sessions.
-- Built Gradescope autograding scripts.
-- Co-created CSE 3050 (Responsible Data Science).
-- Head TA, CSE 412: Intro to Artificial Intelligence.
-- Head TA, CSE 3050: Responsible Data Science.
-- TA, Mobile App Development.
-- TA, Computer Engineering.
-- TA, Intro to Data Science.
+- Head TA for CSE 4102: Intro to AI (400+ students), leading a team of 8 TAs.
+- Head TA for CSE 3050: Responsible Data Science, a course I helped create.
+- Write assignments, exams and Gradescope autograders; lead office hours and grade exams.
+- Also TA for Mobile App Development, Computer Engineering, and Intro to Data Science: 5 courses in total.

@@ -27,7 +27,7 @@ export const nav = [
   { href: '/resume', label: 'Resume', key: 'r' },
   { href: '/music', label: 'Music', key: 'm', more: true },
   { href: '/poetry', label: 'Poetry', key: 'y', more: true },
-  { href: '/gallery', label: 'Gallery', key: 'g', more: true },
+  // GALLERY HIDDEN: { href: '/gallery', label: 'Gallery', key: 'g', more: true },
   { href: '/lab', label: 'Lab', key: 'l', more: true },
 ];
 
@@ -99,5 +99,5 @@ export const interests = [
 export const nowList = {
   reading: 'Dungeon Crawler Carl',
   listening: 'Pylon by beabadoobee',
-  learning: 'An accounting certification, plus CS for my M.S.',
+  learning: 'CS, for my M.S. at WashU',
 };

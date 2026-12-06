@@ -9,10 +9,12 @@ order: 4
 areas: [ml, software]
 featured: true
 impact: "Beats the guideline rule on 25,282 external events: AUROC 0.742 vs 0.672"
-cover: ../../assets/projects/thyroid/clinic-arm2.png
-coverCaption: "Clinician view with a built-in example patient (synthetic inputs)."
-coverAlt: "Clinician view for an example patient on levothyroxine: the guideline next step, recheck timing, and the model's chance the next TSH is out of range"
+cover: ../../assets/projects/thyroid/cover.png
+coverCaption: "The model's answer for an example patient (synthetic inputs), in front of its ROC curves against the guideline rule."
+coverAlt: "The clinician view's result card (consider increasing the dose, recheck in about 6 weeks, 45% chance the next TSH is out of range) over ROC curves comparing the calibrated model with the guideline rule"
 gallery:
+  - src: ../../assets/projects/thyroid/clinic-arm2.png
+    caption: "Clinician view with a built-in example patient (synthetic inputs)."
   - src: ../../assets/projects/thyroid/roc.png
     caption: "ROC curves: the calibrated model against the guideline rule on held-out MIMIC-III and external MIMIC-IV data."
   - src: ../../assets/projects/thyroid/clinic-arm1.png

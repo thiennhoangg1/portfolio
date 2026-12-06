@@ -19,7 +19,7 @@
 #drive[hidden] { display: none; }
 #drive.open { opacity: 1; }
 html.driving { overflow: hidden; }
-html.driving #cursor-dot, html.driving #cursor-ring, html.driving #cursor-label { display: none; }
+html.driving #cursor-dot { display: none; }
 html.driving #mini-player { z-index: 9360; left: calc(var(--pad) + 290px); }
 html.driving #sleep { display: none; }
 @media (pointer: coarse) { html.driving #mini-player:not(.on) { display: none; } html.driving #mini-player { left: 1rem; bottom: auto; top: 4.6rem; } }

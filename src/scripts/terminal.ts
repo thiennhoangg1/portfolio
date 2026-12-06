@@ -81,7 +81,7 @@ const commands: Record<string, { desc?: string; run: (c: Ctx) => Out }> = {
   contact: { run: () => [`email     ${link(`mailto:${data().email}`, data().email)}`, `linkedin  ${link(data().linkedin)}`] },
   socials: { run: () => [`github    ${link(data().github)}`, `linkedin  ${link(data().linkedin)}`] },
   now: {
-    run: () => ['finishing an M.S. in CS @ WashU', 'studying for an accounting certification', 'managing a restaurant', 'head TA, intro to AI', 'reading: dungeon crawler carl', 'listening: pylon by beabadoobee'],
+    run: () => ['finishing an M.S. in CS @ WashU', 'managing a restaurant', 'head TA, intro to AI', 'reading: dungeon crawler carl', 'listening: pylon by beabadoobee'],
   },
   skills: { run: () => ['python · typescript · sql · swift · java · c++ · r', 'react · node · postgres · pytorch · tensorflow · opencv · yolov8 · coreml · docker'] },
   theme: {

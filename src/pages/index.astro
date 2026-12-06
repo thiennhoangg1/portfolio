@@ -5,7 +5,9 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Monogram from '../components/Monogram.astro';
 import { currently, site, skills, whispers } from '../data/site';
-import { photos } from '../lib/photos';
+import { genArt } from '../lib/genart';
+import poetryDrawing from '../assets/poems/a-house-burns-drawing.jpg';
+import gameShot from '../assets/projects/games/animal-kingdom.png';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured);
@@ -16,11 +18,15 @@ const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b
 const pins = [[-90, 38], [-74, 40], [-122, 37], [-103, 44], [-122, 47], [31, 30], [0, 51], [2, 48], [12, 42], [78, 27], [151, -34], [10, 43], [139, 35]];
 
 const nameChars = (s: string) => [...s].map((c) => (c === ' ' ? ' ' : c));
+// Each tile shows something from that section itself: a drawing from the poetry
+// portfolio, a game screenshot, and the site's own generative art (seeded from a
+// song title, and from the word "lab").
 const beyond = [
-  { title: 'Music', href: '/music', blurb: 'Music I\'ve made and songs I love', photo: photos[2] },
-  { title: 'Poetry', href: '/poetry', blurb: 'Poems from my Fall 2025 portfolio', photo: photos[5] },
-  { title: 'Gallery', href: '/gallery', blurb: 'Light hitting things', photo: photos[8] },
-  { title: 'Lab', href: '/lab', blurb: 'Experiments & everything else', photo: photos[11] },
+  { title: 'Music', href: '/music', blurb: 'Music I\'ve made and songs I love', art: genArt('Feel Me', 900, 1200).url },
+  { title: 'Poetry', href: '/poetry', blurb: 'Poems from my Fall 2025 portfolio', photo: poetryDrawing },
+  // GALLERY HIDDEN: { title: 'Gallery', href: '/gallery', blurb: 'Light hitting things', photo: photos[8] },
+  { title: 'Games', href: '/projects/animal-kingdom', blurb: 'Unity games, from a merge game to platformers', photo: gameShot },
+  { title: 'Lab', href: '/lab', blurb: 'Experiments & everything else', art: genArt('lab', 900, 1200).url },
 ];
 ---
 
@@ -192,7 +198,8 @@ const beyond = [
       {beyond.map((b, i) => (
         <a href={b.href} class="beyond-card" data-cursor="open" data-reveal style={`--d:${i * 0.08}s`}>
           <div class="beyond-media" data-unmask>
-            {b.photo && <Image src={b.photo.src} alt="" widths={[400, 700]} sizes="(max-width: 700px) 90vw, 25vw" data-zoom />}
+            {b.photo ? <Image src={b.photo} alt="" widths={[400, 700]} sizes="(max-width: 700px) 90vw, 25vw" data-zoom />
+              : b.art && <img src={b.art} alt="" loading="lazy" data-zoom />}
           </div>
           <div class="beyond-text">
             <h3 class="display">{b.title}</h3>

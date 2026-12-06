@@ -1,6 +1,6 @@
 ---
 title: Cafe Mochi Restaurant Platform
-tagline: The POS, payroll, and staff tools a 25+ person family restaurant runs on every day.
+tagline: The POS, payroll, inventory, and staff tools a 25+ person restaurant runs on every day.
 year: "2026"
 role: Solo developer
 stack: [Electron, React, TypeScript, Vite, Python, Next.js, PostgreSQL, SQLite]
@@ -9,10 +9,12 @@ areas: [software]
 order: 1
 featured: true
 impact: "Runs ~$10K in daily sales and replaced hours of manual payroll with ~10-minute runs"
-cover: ../../assets/projects/pos/order-screen.png
-coverAlt: "The POS order screen: menu categories on the left, the open check for table 1 on the right"
-coverCaption: "The POS order screen. Demo data."
+cover: ../../assets/projects/pos/cover.png
+coverAlt: "The POS floor plan with two seated tables, and the three kitchen tickets one order prints: kitchen, sushi bar and server station"
+coverCaption: "The floor plan, and the three tickets one order prints for the kitchen, sushi bar and server station. Demo data."
 gallery:
+  - src: ../../assets/projects/pos/order-screen.png
+    caption: "POS: the order screen, with menu categories on the left and the open check on the right. Demo data."
   - src: ../../assets/projects/pos/architecture-diagram.png
     caption: "Diagram: how the POS stations, printers and updates connect on the restaurant LAN."
   - src: ../../assets/projects/pos/kitchen-tickets.png
@@ -31,7 +33,7 @@ gallery:
     caption: "Hours calculator: weekly overtime report from the project's sample timesheet (demo names and hours)."
 ---
 
-I help manage Cafe Mochi, a restaurant with 25+ staff, and I built the software it runs on. It's four pieces that grew out of real problems on the floor and in the back office.
+I help manage Cafe Mochi, a restaurant with 25+ staff, and I built the software it runs on. It's five pieces that grew out of real problems on the floor and in the back office.
 
 Every screenshot here comes from the apps running with demo staff, demo orders and sample data, not real restaurant records.
 
@@ -69,6 +71,10 @@ A local web app and command-line tool (Python, SQLite) for daily and weekly over
 - Imports punches from the point-of-sale's PDF labor reports.
 - Optionally reads punches from a photo of a paper time card through the Claude API, with schema-validated JSON, for review before saving.
 - 17 tests.
+
+## Inventory tracker
+
+A computer-vision inventory tracker that counts the produce and beer on hand, so staff can check stock and plan orders without counting by hand.
 
 ## Tip closeout
 

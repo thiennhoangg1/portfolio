@@ -1,8 +1,18 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import { interests, nowList } from '../data/site';
-import { photos } from '../lib/photos';
+import poetryDrawing from '../assets/poems/a-house-burns-drawing.jpg';
+import gameShot from '../assets/projects/games/animal-kingdom-2.png';
+import floorPlan from '../assets/projects/pos/floor-plan.png';
+import payroll from '../assets/projects/tools/payroll-preview.png';
+
+// One image per interest, taken from that interest itself (by title in data/site.ts).
+// Anything without a real picture gets generated art seeded from its title.
+const interestImages: Record<string, ImageMetadata> = {
+  Poetry: poetryDrawing, Games: gameShot, Hospitality: floorPlan, 'Building tools': payroll,
+};
 import { genArt } from '../lib/genart';
 
 const seedArt = genArt('thien', 1200, 900).url;
@@ -17,7 +27,9 @@ const seedArt = genArt('thien', 1200, 900).url;
   <section class="wrap interests">
     {interests.map((it, i) => (
       <a href={it.href} class="interest" data-reveal style={`--d:${(i % 3) * 0.08}s`} data-cursor="go">
-        <div class="interest-img">{photos[(i * 2 + 1) % photos.length] && <Image src={photos[(i * 2 + 1) % photos.length].src} alt="" widths={[400]} sizes="400px" />}</div>
+        <div class="interest-img">{interestImages[it.title]
+          ? <Image src={interestImages[it.title]} alt="" widths={[400]} sizes="400px" />
+          : <img src={genArt(it.title, 800, 600).url} alt="" loading="lazy" />}</div>
         <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
         <h2 class="display">{it.title}</h2>
         <p class="muted">{it.blurb}</p>

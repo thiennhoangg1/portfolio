@@ -1,4 +1,6 @@
 ---
+// GALLERY HIDDEN (Dec 2026): the leading underscore keeps Astro from building this page.
+// Rename back to gallery.astro and restore the links marked "GALLERY HIDDEN" to bring it back.
 import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { photos } from '../lib/photos';
@@ -8,6 +10,8 @@ const items = await Promise.all(
 );
 const hasPlaceholders = photos.some((p) => p.file.startsWith('placeholder-'));
 ---
+// GALLERY HIDDEN (Dec 2026): the leading underscore keeps Astro from building this page.
+// Rename back to gallery.astro and restore the links marked "GALLERY HIDDEN" to bring it back.
 
 <Base title="Gallery" description="Photos by Thien Hoang.">
   <section class="wrap">

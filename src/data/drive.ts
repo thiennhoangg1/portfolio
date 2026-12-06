@@ -128,9 +128,9 @@ export const landmarks: Landmark[] = [
   {
     id: 'pisa', name: 'Leaning Tower of Pisa', place: 'Pisa, Italy', region: 'world',
     x: 132, z: -30, pad: { x: 118, z: -16 },
-    title: 'Poetry & photos',
-    blurb: 'Short poems from long shifts, and light hitting things.',
-    sections: ['poetry', 'gallery'],
+    title: 'Poetry',
+    blurb: 'Short poems from long shifts.',
+    sections: ['poetry'], // GALLERY HIDDEN: was ['poetry', 'gallery']
   },
   {
     id: 'tokyo', name: 'Tokyo Tower', place: 'Tokyo, Japan', region: 'world',

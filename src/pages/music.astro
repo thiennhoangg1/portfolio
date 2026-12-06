@@ -42,7 +42,7 @@ const tracks = await Promise.all(
             {t.data.audio ? t.data.length && <span>{t.data.length}</span> : <span>{t.data.key} · {t.data.bpm} bpm</span>}
           </div>
           <h2 class="display">{t.data.title}</h2>
-          {t.data.artist !== 'Thien Hoang' && <p class="artist mono">by {t.data.artist}</p>}
+          <p class="artist mono">by {t.data.artist === 'Thien Hoang' ? 'Me' : t.data.artist}</p>
           {t.data.mood && <p class="mood mono">{t.data.mood}</p>}
           <div class="prose muted"><t.Content /></div>
           {t.data.embed ? (

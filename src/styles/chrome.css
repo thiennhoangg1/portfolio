@@ -7,38 +7,19 @@
 }
 
 /* ---------- Cursor ---------- */
-#cursor-dot, #cursor-ring, #cursor-label { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; }
-#cursor-dot, #cursor-ring { opacity: 0; transition: opacity 0.3s; }
-#cursor-dot.on, #cursor-ring.on { opacity: 1; }
+/* One small dot that tracks the pointer exactly; it grows softly over clickable things. */
 #cursor-dot {
-  width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
-  background: var(--accent);
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+  width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+  background: var(--fg); opacity: 0;
+  transition: opacity 0.2s, scale 0.25s var(--ease), background-color 0.25s;
 }
-#cursor-ring {
-  width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
-  border: 1px solid var(--fg);
-  mix-blend-mode: difference;
-  border-color: #fff;
-}
-#cursor-ring::after {
-  content: ''; position: absolute; inset: -1px; border-radius: 50%;
-  background: #fff; transform: scale(0); transition: transform 0.4s var(--ease);
-}
-#cursor-ring.hover::after { transform: scale(1); }
-#cursor-ring.hover { border-color: transparent; }
-#cursor-ring.down::after { transform: scale(0.6); }
-#cursor-ring.text { width: 4px; height: 38px; margin: -19px 0 0 -2px; border-radius: 2px; }
-#cursor-ring.label { opacity: 0 !important; }
-#cursor-label {
-  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: lowercase;
-  display: grid; place-items: center;
-  width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; font-size: 0.66rem;
-  background: var(--accent); color: var(--accent-ink);
-  scale: 0; transition: scale 0.45s var(--ease);
-}
-#cursor-label:not(:empty) { scale: 1; }
-#cursor-ring { transition: opacity 0.3s, width 0.4s var(--ease), height 0.4s var(--ease), margin 0.4s var(--ease), border-radius 0.4s var(--ease); }
-html:not(.has-cursor) #cursor-dot, html:not(.has-cursor) #cursor-ring, html:not(.has-cursor) #cursor-label { display: none; }
+#cursor-dot.on { opacity: 1; }
+#cursor-dot.hover { scale: 3.5; background: color-mix(in oklab, var(--accent) 35%, transparent); }
+#cursor-dot.down { scale: 0.7; }
+#cursor-dot.hover.down { scale: 3; }
+#cursor-dot.typing { opacity: 0; }
+html:not(.has-cursor) #cursor-dot { display: none; }
 
 /* ---------- Nav ---------- */
 .nav {

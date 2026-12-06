@@ -5,9 +5,22 @@ import { getImage } from 'astro:assets';
 import { education, hobbies, ranks, site, skills, whispers } from '../data/site';
 import chessShot from '../assets/hobbies/chess.png';
 import valorantShot from '../assets/hobbies/valorant.png';
-import { photos } from '../lib/photos';
+import { genArt } from '../lib/genart';
+import poetryDrawing from '../assets/poems/a-house-burns-drawing.jpg';
+import floorPlan from '../assets/projects/pos/floor-plan.png';
+import gameShot from '../assets/projects/games/animal-kingdom.png';
+import satelliteTiles from '../assets/projects/eurosat/cover-tiles.png';
 
-const collage = photos.slice(0, 5);
+// The collage shows my own work, not stock photos: a drawing from my poetry
+// portfolio, the Cafe Mochi POS, a Unity game, EuroSAT tiles from my research,
+// and generated art for one of my songs.
+const collage = [
+  { src: poetryDrawing },
+  { src: floorPlan },
+  { art: genArt('Table for Two', 900, 1200).url },
+  { src: gameShot },
+  { src: satelliteTiles },
+];
 const shots = { chess: chessShot, valorant: valorantShot } as const;
 const proofs = Object.fromEntries(
   await Promise.all(Object.entries(shots).map(async ([k, img]) => [k, {
@@ -47,7 +60,8 @@ const proofs = Object.fromEntries(
       {collage.map((p, i) => (
         <figure class={`c c${i}`}>
           <div data-unmask style={`--d:${i * 0.1}s`}>
-            <Image src={p.src} alt="" widths={[300, 600]} sizes="(max-width: 900px) 45vw, 20vw" loading={i < 2 ? 'eager' : 'lazy'} />
+            {p.src ? <Image src={p.src} alt="" widths={[300, 600]} sizes="(max-width: 900px) 45vw, 20vw" loading={i < 2 ? 'eager' : 'lazy'} />
+              : <img src={p.art} alt="" loading="lazy" />}
           </div>
         </figure>
       ))}

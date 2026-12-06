@@ -14,7 +14,7 @@ coverCaption: "Pipeline illustration (not real output)"
 coverAlt: "Illustration of the pipeline: a drawn pile of staves, the YOLOv8 detector, bounding boxes around each stave, and the resulting count"
 ---
 
-Built through WashU's Engineering Test Kitchen for Independent Stave Co.: a YOLOv8 pipeline that detects and counts wooden staves from inventory photos.
+A contract project with Independent Stave Company, a major barrel maker, through WashU's Engineering Test Kitchen. Their staff counted wood staves in inventory by hand; I built a YOLOv8 pipeline that detects and counts the staves from inventory photos instead.
 
 - 95% detection accuracy.
 - Cut a 3-hour manual inspection down to minutes.

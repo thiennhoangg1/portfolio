@@ -2,7 +2,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-const pages = ['/', '/about', '/experience', '/projects', '/resume', '/music', '/poetry', '/gallery', '/lab'];
+const pages = ['/', '/about', '/experience', '/projects', '/resume', '/music', '/poetry', /* GALLERY HIDDEN: '/gallery', */ '/lab'];
 
 export const GET: APIRoute = async ({ site }) => {
   const projects = await getCollection('projects');

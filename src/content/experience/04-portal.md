@@ -1,5 +1,5 @@
 ---
-role: Software Developer Intern
+role: Software Engineer Intern
 org: Portal Career Discovery
 location: St. Louis, MO
 start: Feb 2025
